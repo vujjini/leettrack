@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode to Notion</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 3a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3zm2 2v14h14V5H5z"/>
+                    <path d="M7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/>
+                </svg>
+                <h1>LeetCode to Notion</h1>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <div class="status-dot"></div>
+                <span id="statusText">Checking...</span>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Setup Section -->
+            <section class="setup-section" id="setupSection">
+                <h2>Setup Required</h2>
+                <p>Configure your API keys to get started:</p>
+                
+                <div class="form-group">
+                    <label for="geminiKey">Gemini API Key</label>
+                    <div class="input-group">
+                        <input type="password" id="geminiKey" placeholder="Enter your Gemini API key">
+                        <button type="button" class="toggle-visibility" data-target="geminiKey">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 2C4.5 2 1.5 4.5 0 8c1.5 3.5 4.5 6 8 6s6.5-2.5 8-6c-1.5-3.5-4.5-6-8-6zM8 12c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <small>Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="notionKey">Notion Integration Token</label>
+                    <div class="input-group">
+                        <input type="password" id="notionKey" placeholder="Enter your Notion integration token">
+                        <button type="button" class="toggle-visibility" data-target="notionKey">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 2C4.5 2 1.5 4.5 0 8c1.5 3.5 4.5 6 8 6s6.5-2.5 8-6c-1.5-3.5-4.5-6-8-6zM8 12c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <small>Create an integration at <a href="https://www.notion.so/my-integrations" target="_blank">Notion Integrations</a></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="databaseId">Notion Database ID (Optional)</label>
+                    <input type="text" id="databaseId" placeholder="Database ID (leave empty to auto-detect)">
+                    <small>The extension will try to find or create a suitable database</small>
+                </div>
+
+                <button class="btn btn-primary" id="saveSettings">Save Configuration</button>
+                <button class="btn btn-secondary" id="testConnection">Test Connection</button>
+            </section>
+
+            <!-- Main Interface -->
+            <section class="main-interface" id="mainInterface" style="display: none;">
+                <div class="quick-actions">
+                    <button class="btn btn-primary" id="extractCurrent">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 2a.5.5 0 0 1 .5.5V6h3.5a.5.5 0 0 1 0 1H8.5v3.5a.5.5 0 0 1-1 0V7H4a.5.5 0 0 1 0-1h3.5V2.5A.5.5 0 0 1 8 2z"/>
+                        </svg>
+                        Save Current Problem
+                    </button>
+                </div>
+
+                <div class="preferences">
+                    <h3>Preferences</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoSave">
+                            <span class="checkmark"></span>
+                            Auto-save on successful submission
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeTags">
+                            <span class="checkmark"></span>
+                            Include problem tags
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeDescription">
+                            <span class="checkmark"></span>
+                            Include problem description
+                        </label>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="recentList" class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-text">No recent activity</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="spinner"></div>
+                <p id="loadingText">Processing...</p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <button class="btn btn-text" id="settingsBtn">Settings</button>
+            <button class="btn btn-text" id="helpBtn">Help</button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

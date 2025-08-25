@@ -1,0 +1,32 @@
+{
+  "name": "leetcode-notion-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension to automatically save LeetCode solutions to Notion with AI-powered analysis",
+  "main": "background/background.js",
+  "scripts": {
+    "build": "echo 'No build process needed for this extension'",
+    "test": "echo 'Tests not implemented yet'",
+    "lint": "echo 'Linting not configured yet'"
+  },
+  "keywords": [
+    "leetcode",
+    "notion",
+    "chrome-extension",
+    "ai",
+    "gemini",
+    "coding",
+    "interview-prep"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/leetcode-notion-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/leetcode-notion-extension/issues"
+  },
+  "homepage": "https://github.com/yourusername/leetcode-notion-extension#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}
